@@ -10,6 +10,8 @@ related:
   - ../../User/docs/admin-panel-navigation.md
   - ../../../../docs/audit/ui-ux-back-office.md
   - ../../../../docs/stories/7-11-filament-back-office.md
+  - back-office-authorization.md
+  - back-office-catalog.md
 ---
 # Back office di LaravelPizza
 
@@ -58,6 +60,11 @@ della sidebar e il sottotitolo del login.
   della copia), "Elimina" nel menu "⋮".
 - **Iscritti** (`RegistrationsRelationManager`): stato verde/grigio con icona, filtro per stato, badge con il numero di
   iscritti nella tab.
+- **Chi vede cosa** (story 7-12): ogni organizzatore vede e modifica solo i suoi eventi, il super-admin tutti e
+  sceglie l'organizzatore; lista, tab, badge, dashboard e iscritti sono filtrati. Dettagli in
+  [back-office-authorization.md](back-office-authorization.md).
+- **Relatori, sponsor, sedi** (story 7-12): moduli e liste allo stesso livello del modulo evento, foto e logo caricati,
+  catalogo condiviso. Dettagli in [back-office-catalog.md](back-office-catalog.md).
 - **Notifiche** (`NotifyOrganizerOfRegistrationAction`, chiamata da `RegisterAttendeeToEventAction`): prima iscrizione,
   evento quasi pieno (80% dei posti, solo con almeno 5 posti) ed evento pieno, nella campanella dell'organizzatore con il
   link alla modifica. Un errore della notifica non fa fallire l'iscrizione.
