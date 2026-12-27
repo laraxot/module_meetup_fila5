@@ -4,17 +4,26 @@ declare(strict_types=1);
 
 namespace Modules\Meetup\Providers\Filament;
 
-use Filament\Panel;
 use Modules\Xot\Providers\Filament\XotBasePanelProvider;
-use Override;
 
+/**
+ * Pannello organizzatori (`/meetup/admin`).
+ *
+ * @see Modules/Meetup/docs/back-office-panels.md
+ */
 class AdminPanelProvider extends XotBasePanelProvider
 {
     protected string $module = 'Meetup';
 
-    #[Override]
-    public function panel(Panel $panel): Panel
+    /**
+     * Campanella delle notifiche (prima iscrizione, evento quasi pieno o pieno) sempre accesa in questo pannello,
+     * qualunque sia `xra.disable_database_notifications` per gli altri: le notifiche all'organizzatore stanno qui.
+     *
+     * @see Modules/Meetup/docs/back-office-panels.md
+     */
+    #[\Override]
+    protected function hasDatabaseNotifications(): bool
     {
-        return parent::panel($panel);
+        return true;
     }
 }

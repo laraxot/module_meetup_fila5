@@ -13,6 +13,8 @@ Dominio di LaravelPizza: eventi, sedi, relatori, sponsor, iscrizioni, pannello a
 - Manuale del pannello admin: [`manuals/manuale-utente.md`](manuals/manuale-utente.md)
 - Assistente AI in chat: [`assistant.md`](assistant.md); server MCP: [`mcp-server.md`](mcp-server.md)
 - Stato temporale degli eventi: [`event-timing-status.md`](event-timing-status.md); cancellazione account: [`account-deletion.md`](account-deletion.md)
+- Back office (area organizzatori, eventi, dashboard, marchio): [`back-office-panels.md`](back-office-panels.md)
+- Dati di presentazione dell'evento nel front office: [`event-presentation-data.md`](event-presentation-data.md)
 - Indice storico dettagliato: [`documentation-index.md`](documentation-index.md)
 
 Le pagine che prima stavano concatenate nel digest `digests/overflow-history.md` sono tornate pagine per argomento: 40 nelle sottocartelle qui sotto, le altre 85 esistevano già (identiche o quasi) in `docs/` di progetto o in questo modulo.
