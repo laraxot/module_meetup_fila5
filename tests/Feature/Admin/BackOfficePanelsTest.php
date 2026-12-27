@@ -8,8 +8,6 @@ use Filament\Facades\Filament;
 use Modules\Meetup\Tests\TestCase;
 use Modules\User\Models\Role;
 use Modules\User\Models\User;
-use Modules\Xot\Actions\Filament\GetAccessibleModulePanelsAction;
-use Modules\Xot\Datas\ModulePanelData;
 use Modules\Xot\Datas\XotData;
 use Modules\Xot\Filament\Panels\XotPanel;
 
@@ -60,30 +58,21 @@ test('hidden pages have no route', function (): void {
         ->assertNotFound();
 });
 
+/*
+ * Hub e redirect si verificano dalla risposta HTTP, non dall'action di Xot che elenca i pannelli: cosi' il test
+ * descrive il comportamento che vede l'utente e non dipende da come Xot costruisce l'elenco.
+ */
 test('the super-admin gets the panels hub on /admin, with the organizer area first', function (): void {
-    $user = backOfficeUser('super-admin');
-
-    $panels = app(GetAccessibleModulePanelsAction::class)->execute($user);
-    $ids = array_map(static fn (ModulePanelData $panel): string => $panel->panelId, $panels);
-    expect($ids[0])->toBe('meetup::admin')
-        ->and($panels[0]->name)->toBe((string) __('meetup::module.name'))
-        ->and($ids)->not->toContain('admin')
-        ->and($ids)->not->toContain('rating::admin');
-
-    $this->actingAs($user)
+    $this->actingAs(backOfficeUser('super-admin'))
         ->get('/admin')
         ->assertOk()
         ->assertSee((string) __('meetup::module.name'))
-        ->assertSee('/user/admin', escape: false);
+        ->assertSeeInOrder(['/meetup/admin', '/user/admin'], escape: false)
+        ->assertDontSee('/rating/admin', escape: false);
 });
 
 test('the organizer with a single panel is sent straight to it', function (): void {
-    $user = backOfficeUser('meetup::admin');
-
-    $ids = array_map(static fn (ModulePanelData $panel): string => $panel->panelId, app(GetAccessibleModulePanelsAction::class)->execute($user));
-    expect($ids)->toBe(['meetup::admin']);
-
-    $this->actingAs($user)
+    $this->actingAs(backOfficeUser('meetup::admin'))
         ->get('/admin')
         ->assertRedirect(Filament::getPanel('meetup::admin')->getUrl());
 });
